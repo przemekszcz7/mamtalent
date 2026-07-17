@@ -10,7 +10,7 @@ export default function App() {
       
       {/* 2. NAVIGATION (sticky) */}
       <header className="sticky top-0 z-50 bg-[#FBF9F0]/96 backdrop-blur-[14px] border-b border-[#E8E0C4] transition-all duration-300">
-        <div className="max-w-[1080px] mx-auto px-6 py-3.5 flex items-center justify-between">
+        <div className="max-w-[1080px] mx-auto px-6 h-16 flex items-center justify-between">
           
           {/* Left Brand Area */}
           <a href="#top" className="flex items-center gap-3.5 group">
@@ -31,22 +31,28 @@ export default function App() {
           </a>
 
           {/* Navigation Toggle Button */}
-          {!isMenuOpen && (
-            <button 
-              onClick={() => setIsMenuOpen(true)}
-              className="nav-burger md:hidden p-1 select-none focus:outline-none"
-              aria-label="Menu"
-            >
-              ≡
-            </button>
-          )}
+          <button 
+            onClick={() => setIsMenuOpen(true)}
+            className={`md:hidden p-1 text-2xl select-none focus:outline-none transition-all duration-300 text-[#5C5636] hover:text-[#9C8A42] ${isMenuOpen ? 'opacity-0 pointer-events-none scale-75' : 'opacity-100 scale-100'}`}
+            aria-label="Menu"
+          >
+            ≡
+          </button>
 
           {/* Nav Links */}
-          <nav className={`nav-links ${isMenuOpen ? 'active' : ''}`}>
+          <nav className={`
+            md:flex md:items-center md:gap-6
+            fixed inset-0 bg-[#FBF9F0] flex flex-col justify-center items-center gap-8 z-50 p-10 h-screen shadow-lg
+            transition-all duration-300 ease-out md:static md:bg-transparent md:flex-row md:p-0 md:h-auto md:shadow-none
+            ${isMenuOpen 
+              ? 'opacity-100 translate-y-0 pointer-events-auto visible' 
+              : 'opacity-0 -translate-y-5 pointer-events-none invisible md:opacity-100 md:translate-y-0 md:pointer-events-auto md:visible'
+            }
+          `}>
             {/* Close button for mobile inside the overlay */}
             <button 
               onClick={() => setIsMenuOpen(false)}
-              className="absolute top-6 right-6 text-3xl cursor-pointer text-[#2A2618] md:hidden focus:outline-none"
+              className="absolute top-6 right-6 text-3xl font-light cursor-pointer text-[#5C5636] hover:text-[#9C8A42] md:hidden focus:outline-none transition-colors duration-200"
               aria-label="Zamknij menu"
             >
               ×
