@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { Phone, Mail, MapPin, Facebook, Clock, ArrowRight, Check } from 'lucide-react';
 
 export default function App() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const logoUrl = "https://i.ibb.co/zVCvzDmQ/292448133-335712222094603-7112011036858169805-n.jpg";
 
   return (
@@ -28,38 +30,68 @@ export default function App() {
             </div>
           </a>
 
-          {/* Navigation Toggle Hack */}
-          <input type="checkbox" id="nav-open" className="nav-cb" />
-          <label htmlFor="nav-open" className="nav-burger md:hidden p-1 select-none" aria-label="Menu">
-            ≡
-          </label>
+          {/* Navigation Toggle Button */}
+          {!isMenuOpen && (
+            <button 
+              onClick={() => setIsMenuOpen(true)}
+              className="nav-burger md:hidden p-1 select-none focus:outline-none"
+              aria-label="Menu"
+            >
+              ≡
+            </button>
+          )}
 
           {/* Nav Links */}
-          <nav className="nav-links">
+          <nav className={`nav-links ${isMenuOpen ? 'active' : ''}`}>
             {/* Close button for mobile inside the overlay */}
-            <label htmlFor="nav-open" className="absolute top-6 right-6 text-3xl cursor-pointer text-[#2A2618] md:hidden">
+            <button 
+              onClick={() => setIsMenuOpen(false)}
+              className="absolute top-6 right-6 text-3xl cursor-pointer text-[#2A2618] md:hidden focus:outline-none"
+              aria-label="Zamknij menu"
+            >
               ×
-            </label>
+            </button>
             
-            <a href="#about" className="font-sans font-medium text-[0.85rem] tracking-[0.06em] text-[#5C5636] hover:text-[#9C8A42] transition-colors duration-200">
+            <a 
+              href="#about" 
+              onClick={() => setIsMenuOpen(false)}
+              className="font-sans font-medium text-[0.85rem] tracking-[0.06em] text-[#5C5636] hover:text-[#9C8A42] transition-colors duration-200"
+            >
               O Nas
             </a>
-            <a href="#lessons" className="font-sans font-medium text-[0.85rem] tracking-[0.06em] text-[#5C5636] hover:text-[#9C8A42] transition-colors duration-200">
+            <a 
+              href="#lessons" 
+              onClick={() => setIsMenuOpen(false)}
+              className="font-sans font-medium text-[0.85rem] tracking-[0.06em] text-[#5C5636] hover:text-[#9C8A42] transition-colors duration-200"
+            >
               Nauka
             </a>
-            <a href="#gallery" className="font-sans font-medium text-[0.85rem] tracking-[0.06em] text-[#5C5636] hover:text-[#9C8A42] transition-colors duration-200">
+            <a 
+              href="#gallery" 
+              onClick={() => setIsMenuOpen(false)}
+              className="font-sans font-medium text-[0.85rem] tracking-[0.06em] text-[#5C5636] hover:text-[#9C8A42] transition-colors duration-200"
+            >
               Galeria
             </a>
-            <a href="#hours" className="font-sans font-medium text-[0.85rem] tracking-[0.06em] text-[#5C5636] hover:text-[#9C8A42] transition-colors duration-200">
+            <a 
+              href="#hours" 
+              onClick={() => setIsMenuOpen(false)}
+              className="font-sans font-medium text-[0.85rem] tracking-[0.06em] text-[#5C5636] hover:text-[#9C8A42] transition-colors duration-200"
+            >
               Godziny
             </a>
-            <a href="#contact" className="font-sans font-medium text-[0.85rem] tracking-[0.06em] text-[#5C5636] hover:text-[#9C8A42] transition-colors duration-200 mr-2">
+            <a 
+              href="#contact" 
+              onClick={() => setIsMenuOpen(false)}
+              className="font-sans font-medium text-[0.85rem] tracking-[0.06em] text-[#5C5636] hover:text-[#9C8A42] transition-colors duration-200 mr-2"
+            >
               Kontakt
             </a>
 
             {/* Sticky Far Right Button */}
             <a 
               href="#contact" 
+              onClick={() => setIsMenuOpen(false)}
               className="gold-gradient text-white font-sans font-semibold text-[0.85rem] py-2.5 px-6 rounded-full soft-glow-shadow hover:scale-[1.03] transition-all duration-300"
             >
               Zapisz się

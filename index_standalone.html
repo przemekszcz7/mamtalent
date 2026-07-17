@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mam Talent – Ognisko Muzyczne · Rawa Mazowiecka</title>
     <meta name="description" content="Ognisko Muzyczne Mam Talent w Rawie Mazowieckiej — nauka gry na pianinie, keyboardzie i akordeonie. Ul. Zwolińskiego 10A. Tel: 695 625 157" />
+    <link rel="icon" type="image/jpeg" href="https://i.ibb.co/zVCvzDmQ/292448133-335712222094603-7112011036858169805-n.jpg" />
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1728,6 +1729,18 @@
 
       </div>
     </footer>
+
+    <script>
+      // Close mobile navigation menu when a link inside it is clicked
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+          const checkbox = document.getElementById('nav-open');
+          if (checkbox) {
+            checkbox.checked = false;
+          }
+        });
+      });
+    </script>
 
   </body>
 </html>
