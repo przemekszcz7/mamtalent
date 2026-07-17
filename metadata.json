@@ -1,0 +1,6 @@
+{
+  "name": "Ognisko Muzyczne Mam Talent",
+  "description": "Mam Talent – Ognisko Muzyczne w Rawie Mazowieckiej. Nauka gry na pianinie, keyboardzie i akordeonie.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

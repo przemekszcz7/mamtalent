@@ -1,0 +1,1733 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mam Talent – Ognisko Muzyczne · Rawa Mazowiecka</title>
+    <meta name="description" content="Ognisko Muzyczne Mam Talent w Rawie Mazowieckiej — nauka gry na pianinie, keyboardzie i akordeonie. Ul. Zwolińskiego 10A. Tel: 695 625 157" />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+    <style>
+      /* CSS RESET & CUSTOM VARIABLES */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      
+      html {
+        scroll-behavior: smooth;
+      }
+
+      :root {
+        --bg-warm: #FBF9F0;
+        --surface: #FFFFFF;
+        --gold-primary: #C4B162;
+        --gold-secondary: #CCBC6F;
+        --gold-deep: #9C8A42;
+        --dark: #2A2618;
+        --dark-surface: #353018;
+        --text-dark: #2A2618;
+        --text-mid: #5C5636;
+        --muted: #8A8460;
+        --border: #E8E0C4;
+        --cream-tint: #F5F0DC;
+        --font-sans: "Poppins", sans-serif;
+        --font-serif: "Playfair Display", serif;
+        --font-dancing: "Dancing Script", cursive;
+      }
+
+      body {
+        background-color: var(--bg-warm);
+        color: var(--text-mid);
+        font-family: var(--font-sans);
+        font-weight: 400;
+        line-height: 1.76;
+        font-size: 16px;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* TYPOGRAPHY */
+      h1, h2, h3, h4 {
+        font-family: var(--font-serif);
+        color: var(--text-dark);
+        line-height: 1.25;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+        transition: color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      /* GLOBAL LAYOUT & GRID */
+      .container {
+        width: 100%;
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      section {
+        padding: 92px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      /* ORNAMENTAL SYSTEM */
+      .ornament {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        margin: 14px auto 24px;
+      }
+      
+      .orn-line {
+        width: 60px;
+        height: 1px;
+        background-color: rgba(156, 138, 66, 0.4);
+      }
+      
+      .orn-note {
+        font-family: var(--font-serif);
+        color: var(--gold-deep);
+        font-size: 1.1rem;
+      }
+
+      /* BUTTONS & GRADIENTS */
+      .gold-gradient {
+        background: linear-gradient(135deg, var(--gold-primary), var(--gold-secondary));
+        color: var(--dark);
+      }
+
+      .soft-glow-shadow {
+        box-shadow: 0 8px 32px rgba(196, 177, 98, 0.25);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-sans);
+        font-weight: 600;
+        padding: 14px 32px;
+        border-radius: 100px;
+        font-size: 0.92rem;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        border: none;
+        letter-spacing: 0.04em;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--gold-primary), var(--gold-secondary));
+        color: var(--dark);
+        box-shadow: 0 8px 32px rgba(196, 177, 98, 0.25);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 36px rgba(196, 177, 98, 0.4);
+        background: var(--gold-deep);
+        color: white;
+      }
+
+      .btn-secondary {
+        border: 1.5px solid rgba(255, 255, 255, 0.3);
+        color: #FFFFFF;
+        background: transparent;
+      }
+
+      .btn-secondary:hover {
+        border-color: #FFFFFF;
+        background: rgba(255, 255, 255, 0.05);
+        transform: translateY(-2px);
+      }
+
+      /* STICKY NAVIGATION */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(251, 249, 240, 0.96);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 24px;
+        max-width: 1080px;
+        margin: 0 auto;
+      }
+
+      .logo-area {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .logo-img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-cover: cover;
+        border: 1px solid var(--border);
+      }
+
+      .logo-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.2;
+      }
+
+      .logo-title-top {
+        font-family: var(--font-sans);
+        font-weight: 300;
+        font-size: 0.72rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+
+      .logo-title-main {
+        font-family: var(--font-dancing);
+        font-weight: 600;
+        font-size: 1.3rem;
+        color: var(--gold-deep);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .nav-link {
+        font-family: var(--font-sans);
+        font-weight: 500;
+        font-size: 0.85rem;
+        letter-spacing: 0.06em;
+        color: var(--text-mid);
+      }
+
+      .nav-link:hover {
+        color: var(--gold-deep);
+      }
+
+      .nav-pill {
+        background: linear-gradient(135deg, var(--gold-primary), var(--gold-secondary));
+        color: #FFFFFF;
+        font-family: var(--font-sans);
+        font-weight: 600;
+        padding: 9px 22px;
+        border-radius: 100px;
+        font-size: 0.85rem;
+        box-shadow: 0 4px 12px rgba(196, 177, 98, 0.15);
+      }
+
+      .nav-pill:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(196, 177, 98, 0.3);
+      }
+
+      /* Hamburger Hack */
+      .nav-cb {
+        display: none;
+      }
+
+      .nav-burger {
+        display: none;
+        font-size: 1.8rem;
+        cursor: pointer;
+        color: var(--text-dark);
+        user-select: none;
+      }
+
+      .nav-close {
+        display: none;
+      }
+
+      @media (max-width: 768px) {
+        .nav-burger {
+          display: block;
+        }
+
+        .nav-links {
+          display: flex;
+          position: fixed;
+          inset: 0;
+          background: var(--bg-warm);
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          gap: 32px;
+          z-index: 101;
+          height: 100vh;
+
+          /* Animation initial state */
+          opacity: 0;
+          visibility: hidden;
+          transform: translateY(-20px);
+          transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s;
+          pointer-events: none;
+        }
+
+        .nav-close {
+          display: block;
+          position: absolute;
+          top: 24px;
+          right: 24px;
+          font-size: 2.2rem;
+          cursor: pointer;
+          color: var(--text-dark);
+        }
+
+        .nav-cb:checked ~ .nav-links {
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0);
+          pointer-events: auto;
+        }
+
+        .nav-cb:checked ~ .nav-burger {
+          display: none;
+        }
+      }
+
+      /* HERO SECTION */
+      .hero {
+        position: relative;
+        min-height: calc(100vh - 70px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(160deg, #2A2618 0%, #5C5636 55%, #9C8A42 100%);
+        overflow: hidden;
+        border-bottom: none;
+        padding: 130px 0 90px;
+      }
+
+      .hero-glow-1 {
+        position: absolute;
+        top: 10%;
+        left: 5%;
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        filter: blur(100px);
+        background: rgba(204, 188, 111, 0.25);
+        pointer-events: none;
+      }
+
+      .hero-glow-2 {
+        position: absolute;
+        bottom: 15%;
+        right: 10%;
+        width: 400px;
+        height: 400px;
+        border-radius: 50%;
+        filter: blur(100px);
+        background: rgba(204, 188, 111, 0.25);
+        pointer-events: none;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 10;
+        max-width: 760px;
+        margin: 0 auto;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero-label {
+        font-family: var(--font-sans);
+        font-weight: 500;
+        font-size: 0.75rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--gold-secondary);
+        margin-bottom: 4px;
+      }
+
+      .hero h1 {
+        margin-top: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .hero-title-top {
+        font-family: var(--font-serif);
+        font-weight: 400;
+        color: #FFFFFF;
+        font-size: 0.9rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+      }
+
+      .hero-title-main {
+        font-family: var(--font-dancing);
+        font-weight: 600;
+        font-size: clamp(3rem, 8vw, 6rem);
+        color: var(--gold-secondary);
+        text-shadow: 0 4px 10px rgba(0,0,0,0.25);
+      }
+
+      .hero-body {
+        font-family: var(--font-sans);
+        font-weight: 300;
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 1.05rem;
+        line-height: 1.8;
+        max-width: 480px;
+        margin: 24px auto 0;
+      }
+
+      .hero-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+        margin: 32px 0;
+      }
+
+      .chip {
+        background: rgba(204, 188, 111, 0.15);
+        border: 1px solid rgba(204, 188, 111, 0.4);
+        border-radius: 100px;
+        padding: 6px 16px;
+        font-family: var(--font-sans);
+        font-weight: 400;
+        color: #FFFFFF;
+        font-size: 0.85rem;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-direction: row;
+        gap: 16px;
+        margin-top: 12px;
+      }
+
+      @media (max-width: 576px) {
+        .hero-actions {
+          flex-direction: column;
+          width: 100%;
+          padding: 0 24px;
+        }
+        .hero-actions .btn {
+          width: 100%;
+        }
+      }
+
+      /* ABOUT & LESSONS SECTION */
+      .about {
+        background-color: var(--surface);
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 55% 45%;
+        gap: 72px;
+        align-items: start;
+      }
+
+      @media (max-width: 992px) {
+        .about-grid {
+          grid-template-columns: 1fr;
+          gap: 56px;
+        }
+      }
+
+      .section-label {
+        font-family: var(--font-sans);
+        font-weight: 500;
+        font-size: 0.72rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--gold-deep);
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .about-title {
+        font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-top: 12px;
+      }
+
+      .about-line {
+        height: 3px;
+        background: linear-gradient(90deg, var(--gold-primary), var(--gold-secondary));
+        width: 56px;
+        margin: 14px 0 24px;
+        border-radius: 20px;
+      }
+
+      .about-desc {
+        font-size: 1rem;
+        color: var(--text-mid);
+        line-height: 1.76;
+        margin-bottom: 24px;
+      }
+
+      .about-desc p {
+        margin-bottom: 16px;
+      }
+
+      .feature-list {
+        margin-top: 40px;
+        border-top: 1px solid var(--border);
+      }
+
+      .feature-row {
+        display: flex;
+        align-items: start;
+        gap: 16px;
+        padding: 18px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .feature-bullet {
+        color: var(--gold-deep);
+        font-size: 1.1rem;
+        font-family: var(--font-serif);
+        margin-top: 2px;
+      }
+
+      .feature-content h3 {
+        font-family: var(--font-sans);
+        font-weight: 600;
+        font-size: 1.05rem;
+        color: var(--text-dark);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+
+      .feature-content p {
+        font-size: 0.88rem;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      /* Contact Card Right */
+      .about-card {
+        background: linear-gradient(135deg, var(--dark) 0%, var(--dark-surface) 100%);
+        padding: 38px 32px;
+        border-radius: 12px;
+        box-shadow: 0 8px 32px rgba(196, 177, 98, 0.25);
+        color: #FFFFFF;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(196, 177, 98, 0.15);
+      }
+
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+
+      .card-logo {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--gold-secondary);
+      }
+
+      .card-subtitle {
+        font-family: var(--font-sans);
+        font-weight: 500;
+        font-size: 0.7rem;
+        letter-spacing: 0.2em;
+        color: var(--gold-secondary);
+        text-transform: uppercase;
+        display: block;
+      }
+
+      .card-title {
+        font-family: var(--font-dancing);
+        font-size: 1.6rem;
+        color: #FFFFFF;
+        font-weight: 600;
+      }
+
+      .card-body {
+        font-size: 0.88rem;
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.7;
+        margin-bottom: 28px;
+      }
+
+      .card-info-item {
+        display: flex;
+        align-items: start;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .card-icon-wrapper {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--gold-secondary);
+        flex-shrink: 0;
+      }
+
+      .card-info-label {
+        font-family: var(--font-sans);
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.4);
+        display: block;
+      }
+
+      .card-info-value {
+        font-family: var(--font-sans);
+        font-weight: 500;
+        font-size: 0.88rem;
+        color: rgba(255, 255, 255, 0.9);
+        display: block;
+        margin-top: 2px;
+      }
+
+      .card-phone-value {
+        font-family: var(--font-serif);
+        font-weight: 700;
+        font-size: 1.45rem;
+        color: #FFFFFF;
+        display: block;
+        margin-top: 2px;
+      }
+
+      .card-phone-value:hover, .card-email-value:hover {
+        color: var(--gold-secondary);
+      }
+
+      .card-footer {
+        margin-top: 32px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .card-footer-link {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--gold-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .card-footer-link:hover {
+        color: #FFFFFF;
+      }
+
+      /* GALLERY SECTION (CSS Expandable) */
+      .gallery {
+        background-color: var(--cream-tint);
+        text-align: center;
+      }
+
+      .gallery-desc {
+        font-size: 0.95rem;
+        color: var(--text-mid);
+        max-width: 500px;
+        margin: 16px auto 56px;
+        line-height: 1.6;
+      }
+
+      .gallery-cb {
+        display: none;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        text-align: left;
+      }
+
+      @media (max-width: 992px) {
+        .gallery-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 576px) {
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .gallery-item {
+        background-color: var(--surface);
+        padding: 10px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .gallery-img-wrapper {
+        border-radius: 8px;
+        overflow: hidden;
+        aspect-ratio: 4 / 3;
+        position: relative;
+      }
+
+      .gallery-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .gallery-item:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+      }
+
+      .gallery-item:hover .gallery-img {
+        transform: scale(1.05);
+        outline: 3px solid var(--gold-primary);
+      }
+
+      /* CSS-only Toggle Sibling Rules */
+      .gallery-extra {
+        display: none;
+      }
+
+      .gallery-cb:checked ~ .gallery-grid .gallery-extra {
+        display: block;
+      }
+
+      .gallery-toggle-container {
+        display: flex;
+        justify-content: center;
+        margin-top: 48px;
+      }
+
+      .gallery-toggle-btn {
+        border: 1px solid var(--gold-primary);
+        color: var(--gold-deep);
+        font-family: var(--font-sans);
+        font-weight: 600;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border-radius: 100px;
+        padding: 14px 38px;
+        cursor: pointer;
+        user-select: none;
+        transition: all 0.3s ease;
+        background: transparent;
+      }
+
+      .gallery-toggle-btn:hover {
+        background: var(--gold-primary);
+        color: var(--dark);
+      }
+
+      .gallery-toggle-btn .show-all {
+        display: inline;
+      }
+
+      .gallery-toggle-btn .hide-all {
+        display: none;
+      }
+
+      .gallery-cb:checked ~ .gallery-toggle-container .gallery-toggle-btn .show-all {
+        display: none;
+      }
+
+      .gallery-cb:checked ~ .gallery-toggle-container .gallery-toggle-btn .hide-all {
+        display: inline;
+      }
+
+      /* HOURS SECTION */
+      .hours {
+        background-color: var(--dark);
+        border-bottom: 1px solid var(--dark-surface);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hours-glow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 600px;
+        height: 600px;
+        border-radius: 50%;
+        filter: blur(150px);
+        background: rgba(204, 188, 111, 0.1);
+        pointer-events: none;
+      }
+
+      .hours-content {
+        position: relative;
+        z-index: 10;
+        text-align: center;
+      }
+
+      .hours-title {
+        color: #FFFFFF;
+        font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+        font-weight: 700;
+        margin-bottom: 56px;
+      }
+
+      .hours-card {
+        max-width: 650px;
+        margin: 0 auto;
+        background-color: var(--dark-surface);
+        border-radius: 12px;
+        border: 1px solid rgba(204, 188, 111, 0.2);
+        box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+        overflow: hidden;
+      }
+
+      .hours-card-accent {
+        height: 6px;
+        background: linear-gradient(90deg, var(--gold-primary), var(--gold-secondary));
+        width: 100%;
+      }
+
+      .hours-card-body {
+        padding: 40px;
+      }
+
+      @media (max-width: 576px) {
+        .hours-card-body {
+          padding: 24px;
+        }
+      }
+
+      .hours-header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        color: var(--gold-secondary);
+        margin-bottom: 24px;
+      }
+
+      .hours-header-title {
+        font-size: 0.88rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+
+      .hours-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.88rem;
+        text-align: left;
+      }
+
+      .hours-table th {
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        color: var(--gold-secondary);
+        font-weight: 600;
+        padding-bottom: 12px;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+      }
+
+      .hours-table td {
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .hours-table tr:hover td {
+        background-color: rgba(255, 255, 255, 0.02);
+      }
+
+      .hours-table tr.highlight td {
+        color: var(--gold-secondary);
+        font-weight: 600;
+        background-color: rgba(196, 177, 98, 0.05);
+      }
+
+      .hours-table tr.closed td {
+        color: rgba(255,255,255,0.3);
+      }
+
+      .hours-table tr.closed td.time-val {
+        font-style: italic;
+        font-size: 0.78rem;
+        letter-spacing: 0.04em;
+      }
+
+      .hours-note {
+        margin-top: 32px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.5);
+        line-height: 1.6;
+      }
+
+      /* CONTACT SECTION */
+      .contact {
+        background-color: var(--surface);
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 50% 50%;
+        gap: 72px;
+        align-items: start;
+      }
+
+      @media (max-width: 992px) {
+        .contact-grid {
+          grid-template-columns: 1fr;
+          gap: 56px;
+        }
+      }
+
+      .contact-title {
+        font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-top: 12px;
+        margin-bottom: 24px;
+      }
+
+      .contact-desc {
+        font-size: 0.98rem;
+        color: var(--text-mid);
+        line-height: 1.7;
+        margin-bottom: 40px;
+      }
+
+      .contact-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 26px;
+        margin-bottom: 40px;
+      }
+
+      .contact-row {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .contact-icon-box {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background-color: var(--cream-tint);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--gold-deep);
+        flex-shrink: 0;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .contact-row:hover .contact-icon-box {
+        background-color: var(--gold-primary);
+        color: var(--dark);
+      }
+
+      .contact-item-label {
+        font-size: 0.75rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        display: block;
+        font-weight: 500;
+      }
+
+      .contact-item-value {
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--text-dark);
+        display: block;
+        margin-top: 2px;
+      }
+
+      .contact-row a.contact-item-value:hover {
+        color: var(--gold-deep);
+      }
+
+      .contact-map-wrapper {
+        background-color: var(--cream-tint);
+        padding: 12px;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      }
+
+      .map-container {
+        position: relative;
+        padding-bottom: 75%; /* 4:3 Aspect Ratio */
+        height: 0;
+        overflow: hidden;
+        border-radius: 12px;
+        box-shadow: inset 0 2px 8px rgba(0,0,0,0.08);
+      }
+
+      .map-container iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      .map-caption {
+        margin-top: 14px;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: 8px;
+        text-align: center;
+        font-size: 0.75rem;
+        color: var(--muted);
+        border: 1px solid rgba(232, 224, 196, 0.4);
+      }
+
+      /* FOOTER */
+      footer {
+        background-color: var(--dark);
+        color: #FFFFFF;
+        padding: 64px 0;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 40px;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        padding-bottom: 48px;
+      }
+
+      @media (max-width: 768px) {
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .footer-col-brand {
+        grid-column: span 5;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .footer-col-contact {
+        grid-column: span 4;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .footer-col-links {
+        grid-column: span 3;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      @media (max-width: 768px) {
+        .footer-col-brand, .footer-col-contact, .footer-col-links {
+          grid-column: span 12;
+        }
+      }
+
+      .footer-logo-area {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .footer-logo-img {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 1px solid var(--gold-secondary);
+      }
+
+      .footer-logo-title-top {
+        font-family: var(--font-sans);
+        font-weight: 300;
+        font-size: 0.65rem;
+        color: var(--gold-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        display: block;
+      }
+
+      .footer-logo-title-main {
+        font-family: var(--font-dancing);
+        font-weight: 600;
+        font-size: 1.5rem;
+        color: #FFFFFF;
+        display: block;
+      }
+
+      .footer-desc {
+        font-size: 0.88rem;
+        color: rgba(255,255,255,0.5);
+        max-width: 340px;
+        line-height: 1.6;
+      }
+
+      .footer-section-title {
+        font-family: var(--font-sans);
+        font-weight: 600;
+        font-size: 0.75rem;
+        color: var(--gold-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 8px;
+      }
+
+      .footer-info-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        font-size: 0.88rem;
+        color: rgba(255,255,255,0.75);
+      }
+
+      .footer-info-row {
+        display: flex;
+        align-items: start;
+        gap: 10px;
+      }
+
+      .footer-info-row svg {
+        margin-top: 4px;
+        color: var(--gold-secondary);
+        flex-shrink: 0;
+      }
+
+      .footer-nav-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        font-size: 0.88rem;
+        color: rgba(255,255,255,0.60);
+      }
+
+      .footer-nav-grid a:hover {
+        color: #FFFFFF;
+      }
+
+      .footer-fb-link {
+        grid-column: span 2;
+        color: var(--gold-secondary);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 8px;
+      }
+
+      .footer-fb-link:hover {
+        color: #FFFFFF;
+      }
+
+      .footer-bottom {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 32px;
+        font-size: 0.75rem;
+        color: rgba(255,255,255,0.4);
+      }
+
+      @media (max-width: 768px) {
+        .footer-bottom {
+          flex-direction: column;
+          gap: 16px;
+          text-align: center;
+        }
+      }
+
+      /* VECTOR SVG STYLE */
+      .svg-icon {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+    </style>
+  </head>
+  <body>
+    
+    <!-- 2. NAVIGATION (sticky) -->
+    <header>
+      <div class="nav-container">
+        
+        <!-- Left Brand Stack -->
+        <a href="#top" class="logo-area">
+          <img 
+            src="https://i.ibb.co/zVCvzDmQ/292448133-335712222094603-7112011036858169805-n.jpg" 
+            alt="Logo Mam Talent" 
+            class="logo-img" 
+            referrerpolicy="no-referrer"
+          />
+          <div class="logo-text">
+            <span class="logo-title-top">Ognisko Muzyczne</span>
+            <span class="logo-title-main">Mam Talent</span>
+          </div>
+        </a>
+
+        <!-- CSS Only Nav Trigger -->
+        <input type="checkbox" id="nav-open" class="nav-cb" />
+        <label for="nav-open" class="nav-burger">≡</label>
+
+        <!-- Nav Menu -->
+        <nav class="nav-links">
+          <label for="nav-open" class="nav-close">×</label>
+          <a href="#about" class="nav-link">O Nas</a>
+          <a href="#lessons" class="nav-link">Nauka</a>
+          <a href="#gallery" class="nav-link">Galeria</a>
+          <a href="#hours" class="nav-link">Godziny</a>
+          <a href="#contact" class="nav-link">Kontakt</a>
+          <a href="#contact" class="nav-pill">Zapisz się</a>
+        </nav>
+
+      </div>
+    </header>
+
+    <!-- 3. HERO (min-height: 100vh) -->
+    <section class="hero" id="top">
+      
+      <!-- Glowing atmospheric elements -->
+      <div class="hero-glow-1"></div>
+      <div class="hero-glow-2"></div>
+
+      <div class="container hero-content">
+        
+        <span class="hero-label">Rawa Mazowiecka · ul. Zwolińskiego 10A</span>
+
+        <div class="ornament">
+          <span class="orn-line" style="background-color: rgba(255, 255, 255, 0.3);"></span>
+          <span class="orn-note" style="color: var(--gold-secondary);">♪</span>
+          <span class="orn-line" style="background-color: rgba(255, 255, 255, 0.3);"></span>
+        </div>
+
+        <h1>
+          <span class="hero-title-top">OGNISKO MUZYCZNE</span>
+          <span class="hero-title-main">Mam Talent</span>
+        </h1>
+
+        <p class="hero-body">
+          Nauka gry na pianinie, keyboardzie i akordeonie. Odkryj swój talent razem z nami w przyjaznej atmosferze.
+        </p>
+
+        <!-- Dynamic Chips -->
+        <div class="hero-chips">
+          <span class="chip"><span>🎹</span> Pianino</span>
+          <span class="chip"><span>🎼</span> Keyboard</span>
+          <span class="chip"><span>🪗</span> Akordeon</span>
+        </div>
+
+        <!-- Actions -->
+        <div class="hero-actions">
+          <a href="tel:695625157" class="btn btn-primary">ZAPISZ SIĘ NA LEKCJĘ</a>
+          <a href="#gallery" class="btn btn-secondary">ZOBACZ GALERIĘ</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. ABOUT SECTION & LESSONS -->
+    <section class="about" id="about">
+      <div class="container">
+        
+        <div class="about-grid">
+          
+          <!-- Left Column: Body Text and Lessons (55%) -->
+          <div>
+            <span class="section-label">O NAS</span>
+            <div class="ornament" style="margin: 8px 0 16px; justify-content: start;">
+              <span class="orn-line" style="width: 40px;"></span>
+              <span class="orn-note">♪</span>
+            </div>
+
+            <h2 class="about-title">Każdy ma talent — trzeba go tylko odkryć.</h2>
+            <div class="about-line"></div>
+
+            <div class="about-desc">
+              <p>Ognisko Muzyczne <strong>Mam Talent</strong> w Rawie Mazowieckiej to miejsce, gdzie uczymy gry na pianinie, keyboardzie i akordeonie — indywidualnie, w przyjaznej atmosferze.</p>
+              <p>Niezależnie od wieku i doświadczenia, pomożemy Ci rozwinąć muzyczny talent krok po kroku. Nasz autorski program dopasowujemy elastycznie do zainteresowań każdego ucznia.</p>
+            </div>
+
+            <!-- Lessons bullet points -->
+            <div class="feature-list" id="lessons">
+              
+              <div class="feature-row">
+                <span class="feature-bullet">♪</span>
+                <div class="feature-content">
+                  <h3><span>🎹</span> Pianino</h3>
+                  <p>Nauka klasyczna i nowoczesna, dla dzieci i dorosłych. Rozwiń poprawną technikę gry i muzyczną wrażliwość.</p>
+                </div>
+              </div>
+
+              <div class="feature-row">
+                <span class="feature-bullet">♪</span>
+                <div class="feature-content">
+                  <h3><span>🎼</span> Keyboard</h3>
+                  <p>Szybki start w świat muzyki elektronicznej. Poznaj akompaniamenty, barwy instrumentów i najnowsze aranżacje.</p>
+                </div>
+              </div>
+
+              <div class="feature-row">
+                <span class="feature-bullet">♪</span>
+                <div class="feature-content">
+                  <h3><span>🪗</span> Akordeon</h3>
+                  <p>Tradycja i wszechstronność brzmienia. Poznaj technikę miechowania, koordynację rąk i bogaty repertuar.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Right Column: Registration Card (45%) -->
+          <div>
+            <div class="about-card">
+              
+              <div class="card-header">
+                <img 
+                  src="https://i.ibb.co/zVCvzDmQ/292448133-335712222094603-7112011036858169805-n.jpg" 
+                  alt="Logo" 
+                  class="card-logo" 
+                  referrerpolicy="no-referrer"
+                />
+                <div>
+                  <span class="card-subtitle">ZAPISY OTWARTE</span>
+                  <h4 class="card-title">Rozpocznij przygodę</h4>
+                </div>
+              </div>
+
+              <p class="card-body">
+                Zapraszamy na indywidualne, profesjonalne lekcje dostosowane do Twoich potrzeb i tempa pracy. Zarezerwuj swój termin już teraz!
+              </p>
+
+              <div class="card-info-item">
+                <div class="card-icon-wrapper">
+                  <svg class="svg-icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div>
+                  <span class="card-info-label">Zadzwoń do nas</span>
+                  <a href="tel:695625157" class="card-phone-value">695 625 157</a>
+                </div>
+              </div>
+
+              <div class="card-info-item">
+                <div class="card-icon-wrapper">
+                  <svg class="svg-icon" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </div>
+                <div>
+                  <span class="card-info-label">E-mail ogniska</span>
+                  <a href="mailto:daniel1865@wp.pl" class="card-info-value" style="font-size: 1.05rem; font-weight: 600;">daniel1865@wp.pl</a>
+                </div>
+              </div>
+
+              <div class="card-info-item">
+                <div class="card-icon-wrapper">
+                  <svg class="svg-icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <span class="card-info-label">Adres</span>
+                  <span class="card-info-value">ul. Zwolińskiego 10A, Rawa Mazowiecka</span>
+                </div>
+              </div>
+
+              <div class="card-footer">
+                <a href="#contact" class="card-footer-link">
+                  Jak dojechać i skontaktować się? 
+                  <svg class="svg-icon" viewBox="0 0 24 24" style="width: 14px; height: 14px;"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. GALLERY SECTION (expandable) -->
+    <section class="gallery" id="gallery">
+      <div class="container">
+        
+        <span class="section-label">GALERIA WYSTĘPÓW</span>
+        <div class="ornament">
+          <span class="orn-line"></span>
+          <span class="orn-note">♪</span>
+          <span class="orn-line"></span>
+        </div>
+
+        <h2 style="font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700;">Nasi uczniowie na scenie</h2>
+        <p class="gallery-desc">Zobacz zdjęcia z naszych lekcji, prób oraz występów scenicznych. Śledź postępy i wspaniałe muzyczne chwile.</p>
+
+        <!-- Sibling Checkbox hack for Expand Gallery -->
+        <input type="checkbox" id="gallery-expand" class="gallery-cb" />
+
+        <div class="gallery-grid">
+          
+          <!-- Img 1 -->
+          <div class="gallery-item">
+            <div class="gallery-img-wrapper">
+              <img src="https://i.ibb.co/s9pfwpXs/487303462-966482355684250-8643473588898530321-n.jpg" alt="Zdjęcie 1" class="gallery-img" referrerpolicy="no-referrer" />
+            </div>
+          </div>
+
+          <!-- Img 2 -->
+          <div class="gallery-item">
+            <div class="gallery-img-wrapper">
+              <img src="https://i.ibb.co/YFXSZnQG/487061421-966482419017577-5948893885703795107-n.jpg" alt="Zdjęcie 2" class="gallery-img" referrerpolicy="no-referrer" />
+            </div>
+          </div>
+
+          <!-- Img 3 -->
+          <div class="gallery-item">
+            <div class="gallery-img-wrapper">
+              <img src="https://i.ibb.co/cHpGsBj/487096501-966482435684242-6746274114710023913-n.jpg" alt="Zdjęcie 3" class="gallery-img" referrerpolicy="no-referrer" />
+            </div>
+          </div>
+
+          <!-- Img 4 -->
+          <div class="gallery-item">
+            <div class="gallery-img-wrapper">
+              <img src="https://i.ibb.co/TDj09rtK/486716234-966482472350905-624350668540176963-n.jpg" alt="Zdjęcie 4" class="gallery-img" referrerpolicy="no-referrer" />
+            </div>
+          </div>
+
+          <!-- Img 5 -->
+          <div class="gallery-item">
+            <div class="gallery-img-wrapper">
+              <img src="https://i.ibb.co/M5xB207X/578582478-1148143634184787-2973568060919465449-n.jpg" alt="Zdjęcie 5" class="gallery-img" referrerpolicy="no-referrer" />
+            </div>
+          </div>
+
+          <!-- Img 6 -->
+          <div class="gallery-item">
+            <div class="gallery-img-wrapper">
+              <img src="https://i.ibb.co/ZkYmwd/579612678-1148143680851449-5527047589332113497-n.jpg" alt="Zdjęcie 6" class="gallery-img" referrerpolicy="no-referrer" />
+            </div>
+          </div>
+
+          <!-- Hidden Image 7 -->
+          <div class="gallery-item gallery-extra">
+            <div class="gallery-img-wrapper">
+              <img src="https://i.ibb.co/mCGDVJ0X/578973348-1148143744184776-4265783444068110166-n.jpg" alt="Zdjęcie 7" class="gallery-img" referrerpolicy="no-referrer" />
+            </div>
+          </div>
+
+          <!-- Hidden Image 8 -->
+          <div class="gallery-item gallery-extra">
+            <div class="gallery-img-wrapper">
+              <img src="https://i.ibb.co/bRvZ0s74/581960354-1148143787518105-7079770734603629769-n.jpg" alt="Zdjęcie 8" class="gallery-img" referrerpolicy="no-referrer" />
+            </div>
+          </div>
+
+          <!-- Hidden Image 9 -->
+          <div class="gallery-item gallery-extra">
+            <div class="gallery-img-wrapper">
+              <img src="https://i.ibb.co/208HSbcS/579678585-1148143820851435-6032703291275655046-n.jpg" alt="Zdjęcie 9" class="gallery-img" referrerpolicy="no-referrer" />
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Button with labels toggle -->
+        <div class="gallery-toggle-container">
+          <label for="gallery-expand" class="gallery-toggle-btn">
+            <span class="show-all">POKAŻ WSZYSTKIE (9) ↓</span>
+            <span class="hide-all">ZWIŃ ↑</span>
+          </label>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. HOURS SECTION -->
+    <section class="hours" id="hours">
+      <div class="hours-glow"></div>
+
+      <div class="container hours-content">
+        
+        <span class="section-label" style="color: var(--gold-secondary);">KIEDY UCZYMY</span>
+        <div class="ornament">
+          <span class="orn-line" style="background-color: rgba(255,255,255,0.2);"></span>
+          <span class="orn-note" style="color: var(--gold-secondary);">♪</span>
+          <span class="orn-line" style="background-color: rgba(255,255,255,0.2);"></span>
+        </div>
+
+        <h2 class="hours-title">Kiedy uczymy</h2>
+
+        <div class="hours-card">
+          <div class="hours-card-accent"></div>
+          <div class="hours-card-body">
+            
+            <div class="hours-header">
+              <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span class="hours-header-title">Harmonogram Tygodniowy</span>
+            </div>
+
+            <table class="hours-table">
+              <thead>
+                <tr>
+                  <th>Dzień tygodnia</th>
+                  <th style="text-align: right;">Godziny zajęć</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Poniedziałek</td>
+                  <td style="text-align: right;">09:00 – 20:00</td>
+                </tr>
+                <tr>
+                  <td>Wtorek</td>
+                  <td style="text-align: right;">09:00 – 20:00</td>
+                </tr>
+                <tr>
+                  <td>Środa</td>
+                  <td style="text-align: right;">09:00 – 20:00</td>
+                </tr>
+                <tr>
+                  <td>Czwartek</td>
+                  <td style="text-align: right;">09:00 – 20:00</td>
+                </tr>
+                <tr>
+                  <td>Piątek</td>
+                  <td style="text-align: right;">09:00 – 20:00</td>
+                </tr>
+                <tr class="highlight">
+                  <td>Sobota</td>
+                  <td style="text-align: right;">09:00 – 17:00</td>
+                </tr>
+                <tr class="closed">
+                  <td>Niedziela</td>
+                  <td style="text-align: right;" class="time-val">ZAMKNIĘTE</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p class="hours-note">
+              Lekcje odbywają się po wcześniejszym ustaleniu konkretnej, stałej godziny z instruktorem.<br />
+              W razie potrzeby istnieje możliwość elastycznego dopasowania lub przełożenia lekcji.
+            </p>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 7. CONTACT SECTION -->
+    <section class="contact" id="contact">
+      <div class="container">
+        
+        <div class="contact-grid">
+          
+          <!-- Contact rows -->
+          <div>
+            <span class="section-label">KONTAKT</span>
+            <div class="ornament" style="margin: 8px 0 16px; justify-content: start;">
+              <span class="orn-line" style="width: 40px;"></span>
+              <span class="orn-note">♪</span>
+            </div>
+
+            <h2 class="contact-title">Skontaktuj się z nami</h2>
+            <p class="contact-desc">Masz pytania dotyczące lekcji gry? Chcesz ustalić pierwszy próbny termin dla swojego dziecka lub dla siebie? Zadaj pytanie telefonicznie, napisz maila lub znajdź nas bezpośrednio w Rawie Mazowieckiej.</p>
+
+            <div class="contact-rows">
+              
+              <!-- Row 1 -->
+              <div class="contact-row">
+                <div class="contact-icon-box">
+                  <svg class="svg-icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div>
+                  <span class="contact-item-label">Zadzwoń bezpośrednio</span>
+                  <a href="tel:695625157" class="contact-item-value">695 625 157</a>
+                </div>
+              </div>
+
+              <!-- Row 2 -->
+              <div class="contact-row">
+                <div class="contact-icon-box">
+                  <svg class="svg-icon" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </div>
+                <div>
+                  <span class="contact-item-label">Adres E-mail</span>
+                  <a href="mailto:daniel1865@wp.pl" class="contact-item-value">daniel1865@wp.pl</a>
+                </div>
+              </div>
+
+              <!-- Row 3 -->
+              <div class="contact-row">
+                <div class="contact-icon-box">
+                  <svg class="svg-icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <span class="contact-item-label">Lokalizacja</span>
+                  <span class="contact-item-value">ul. Zwolińskiego 10A, Rawa Mazowiecka</span>
+                </div>
+              </div>
+
+              <!-- Row 4 -->
+              <div class="contact-row">
+                <div class="contact-icon-box">
+                  <svg class="svg-icon" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                </div>
+                <div>
+                  <span class="contact-item-label">Facebook</span>
+                  <a href="https://www.facebook.com/profile.php?id=100063574932311" target="_blank" rel="noopener noreferrer" class="contact-item-value" style="display: flex; align-items: center; gap: 6px;">
+                    Nasz profil na Facebooku
+                    <svg class="svg-icon" viewBox="0 0 24 24" style="width: 14px; height: 14px;"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </a>
+                </div>
+              </div>
+
+            </div>
+
+            <a href="tel:695625157" class="btn btn-primary">ZADZWOŃ: 695 625 157</a>
+
+          </div>
+
+          <!-- Maps iframe right -->
+          <div class="contact-map-wrapper">
+            <div class="map-container">
+              <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2469.559317888989!2d20.248851712654652!3d51.759381392146246!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4719705650567caf%3A0x2b286bf1a1f53073!2sZwoli%C5%84skiego%2010A%2C%2096-200%20Rawa%20Mazowiecka!5e0!3m2!1spl!2spl!4v1784278564971!5m2!1spl!2spl" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="strict-origin-when-cross-origin">
+              </iframe>
+            </div>
+            <div class="map-caption">
+              Ognisko Muzyczne Mam Talent mieści się w wygodnym punkcie przy ul. Zwolińskiego 10A w Rawie Mazowieckiej. Zapraszamy serdecznie uczniów z całego regionu!
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 8. FOOTER -->
+    <footer>
+      <div class="container">
+        
+        <div class="footer-grid">
+          
+          <!-- Brand Column -->
+          <div class="footer-col-brand">
+            <div class="footer-logo-area">
+              <img 
+                src="https://i.ibb.co/zVCvzDmQ/292448133-335712222094603-7112011036858169805-n.jpg" 
+                alt="Logo Mam Talent" 
+                class="footer-logo-img" 
+                referrerpolicy="no-referrer"
+              />
+              <div>
+                <span class="footer-logo-title-top">Ognisko Muzyczne</span>
+                <span class="footer-logo-title-main">Mam Talent</span>
+              </div>
+            </div>
+            <p class="footer-desc">
+              Indywidualne lekcje gry na instrumentach klawiszowych i akordeonie w Rawie Mazowieckiej. Odkrywamy i rozwujemy talenty muzyczne od podstaw.
+            </p>
+          </div>
+
+          <!-- Contact info column -->
+          <div class="footer-col-contact">
+            <h4 class="footer-section-title">Adres i kontakt</h4>
+            <div class="footer-info-rows">
+              <div class="footer-info-row">
+                <svg class="svg-icon" viewBox="0 0 24 24" style="width: 16px; height: 16px;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>ul. Zwolińskiego 10A, 96-200 Rawa Mazowiecka</span>
+              </div>
+              <div class="footer-info-row">
+                <svg class="svg-icon" viewBox="0 0 24 24" style="width: 16px; height: 16px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <a href="tel:695625157">695 625 157</a>
+              </div>
+              <div class="footer-info-row">
+                <svg class="svg-icon" viewBox="0 0 24 24" style="width: 16px; height: 16px;"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <a href="mailto:daniel1865@wp.pl">daniel1865@wp.pl</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick links column -->
+          <div class="footer-col-links">
+            <h4 class="footer-section-title">Nawigacja</h4>
+            <div class="footer-nav-grid">
+              <a href="#about">O nas</a>
+              <a href="#lessons">Nauka</a>
+              <a href="#gallery">Galeria</a>
+              <a href="#hours">Godziny</a>
+              <a href="#contact" class="footer-fb-link">
+                <svg class="svg-icon" viewBox="0 0 24 24" style="width: 16px; height: 16px;"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                Facebook Profile
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+          <p>© 2026 Ognisko Muzyczne "Mam Talent". Wszelkie prawa zastrzeżone.</p>
+          <p style="font-family: var(--font-dancing); font-size: 1rem; color: rgba(255,255,255,0.60);">Mam Talent Academy</p>
+        </div>
+
+      </div>
+    </footer>
+
+  </body>
+</html>

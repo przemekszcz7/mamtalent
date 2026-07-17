@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Poppins:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-dancing: "Dancing Script", cursive;
+}
+
+:root {
+  --bg-warm: #FBF9F0;
+  --surface: #FFFFFF;
+  --gold-primary: #C4B162;
+  --gold-secondary: #CCBC6F;
+  --gold-deep: #9C8A42;
+  --dark: #2A2618;
+  --dark-surface: #353018;
+  --text-dark: #2A2618;
+  --text-mid: #5C5636;
+  --muted: #8A8460;
+  --border: #E8E0C4;
+  --cream-tint: #F5F0DC;
+}
+
+body {
+  background-color: var(--bg-warm);
+  color: var(--text-mid);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.76;
+}
+
+/* Titles and typography styling */
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  color: var(--text-dark);
+}
+
+.font-dancing {
+  font-family: var(--font-dancing);
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+/* Section sizing */
+section {
+  padding: 92px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Custom ornamental divider */
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 14px auto 24px;
+}
+.orn-line {
+  width: 60px;
+  height: 1px;
+  background-color: rgba(156, 138, 66, 0.4);
+}
+.orn-note {
+  font-family: var(--font-serif);
+  color: var(--gold-deep);
+  font-size: 1.1rem;
+}
+
+/* Gold gradient accent */
+.gold-gradient {
+  background: linear-gradient(135deg, #C4B162, #CCBC6F);
+}
+
+/* Deep hover transitions */
+.btn-gold-hover:hover {
+  background: var(--gold-deep);
+  box-shadow: 0 8px 32px rgba(196, 177, 98, 0.4);
+}
+
+/* Soft glow shadow */
+.soft-glow-shadow {
+  box-shadow: 0 8px 32px rgba(196, 177, 98, 0.25);
+}
+
+/* --- NAVIGATION CSS-ONLY TOOGLE --- */
+.nav-cb {
+  display: none;
+}
+
+.nav-burger {
+  display: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: var(--text-dark);
+  z-index: 101;
+  transition: transform 0.3s ease;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+@media (max-width: 768px) {
+  .nav-burger {
+    display: block;
+    position: relative;
+  }
+  
+  .nav-links {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    background: #FBF9F0;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+    z-index: 99;
+    padding: 40px;
+    height: 100vh;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    
+    /* Animation initial state */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-20px);
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s;
+    pointer-events: none;
+  }
+  
+  .nav-cb:checked ~ .nav-links {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  
+  /* Hide burger when checked to avoid overlapping with the internal X button */
+  .nav-cb:checked ~ .nav-burger {
+    display: none;
+  }
+}
+
+/* --- GALLERY EXPANDABLE CHECKBOX HACK --- */
+.gallery-cb {
+  display: none;
+}
+
+.gallery-extra {
+  display: none;
+}
+
+.gallery-cb:checked ~ .gallery-grid .gallery-extra {
+  display: block;
+}
+
+.gallery-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.gallery-toggle-btn .show-all {
+  display: inline;
+}
+
+.gallery-toggle-btn .hide-all {
+  display: none;
+}
+
+.gallery-cb:checked ~ .gallery-toggle-container .gallery-toggle-btn .show-all {
+  display: none;
+}
+
+.gallery-cb:checked ~ .gallery-toggle-container .gallery-toggle-btn .hide-all {
+  display: inline;
+}
+
+/* Custom styling for maps responsive container */
+.map-responsive {
+  overflow: hidden;
+  padding-bottom: 56.25%;
+  position: relative;
+  height: 0;
+  border-radius: 12px;
+}
+.map-responsive iframe {
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+}
